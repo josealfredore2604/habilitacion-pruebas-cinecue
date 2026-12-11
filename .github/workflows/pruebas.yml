@@ -1,0 +1,101 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  integridad:
+    name: Integridad
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verificar archivos protegidos
+        run: |
+          cat > "$RUNNER_TEMP/huellas.sha256" <<'HUELLAS'
+          e5bef5f9e9ef6529789c55321d36fbeaa02a4f72eac161181e6022f799ea4c5e  .cursor/rules/habilitacion.mdc
+          ad179d472970558eab4feab1003bb074867564420ecd4fc9cacba32fa0372e04  .github/copilot-instructions.md
+          ad179d472970558eab4feab1003bb074867564420ecd4fc9cacba32fa0372e04  AGENTS.md
+          ad179d472970558eab4feab1003bb074867564420ecd4fc9cacba32fa0372e04  CLAUDE.md
+          ad179d472970558eab4feab1003bb074867564420ecd4fc9cacba32fa0372e04  GEMINI.md
+          583462e3a1f79962a479f7354d78f4b58b6043dd8448847c9f86f5f3e14cd904  pom.xml
+          ea5229ce22dd8c6b856b9e1506d4442fc2e1d881b8a29134a0b6c32df83bf611  src/main/java/co/edu/cue/cinecue/CalculadoraBoletas.java
+          fcdfae60a18fa0d1b85b0aaab6f3293fa957087b4f5ec65b9b5f2b4baf0f0414  src/main/java/co/edu/cue/cinecue/Funcion.java
+          40ff1370597537934a00a5515aab7a5485f99c4192351efb714c661b32da9bb2  src/main/java/co/edu/cue/cinecue/FuncionNoEncontradaException.java
+          f9fb16c564d2e6a11e541ec6ec742df18b941af4961ac0a72ff21606e3d5412d  src/main/java/co/edu/cue/cinecue/Notificador.java
+          a27e215d0bf07ba78feaa52a25905daf6859d680221b9a45836276e37dc0b9ab  src/main/java/co/edu/cue/cinecue/PasarelaPago.java
+          09a3a130a9f72bfeb72b3d09ea51ca110aea4dd913fcde0d7888c048b6415965  src/main/java/co/edu/cue/cinecue/RepositorioFunciones.java
+          811b1f7fecd910113c96b094d28e724dd829e1558159f11f4bb35ea818402e57  src/main/java/co/edu/cue/cinecue/ServicioVentas.java
+          3a6e35fe04f8f45050b998219eb75ba79b02becc97611f0e01dfceabcb2522db  src/main/java/co/edu/cue/cinecue/TipoSala.java
+          3813072593da01c0bdd9a04144b7901950b31a555c4031c60d788d5086555094  src/main/java/co/edu/cue/cinecue/Venta.java
+          670d154a48ebffcc8d532238896d1327d6328e177eba1f3ee1be99405019d454  src/main/java/co/edu/cue/cinecue/VentaRechazadaException.java
+          907a821d810af7d1480a8d6e7bc9fe599388497d106c7607037b214ba1770b0b  .github/workflows/pruebas.yml
+          HUELLAS
+
+          clase_tdd=src/main/java/co/edu/cue/cinecue/CalculadoraPuntos.java
+          workflow=.github/workflows/pruebas.yml
+
+          errores=0
+          while read -r huella ruta; do
+            if [ ! -f "$ruta" ]; then
+              echo "::error file=$ruta::Falta el archivo protegido $ruta"
+              errores=$((errores + 1))
+              continue
+            fi
+            if [ "$ruta" = "$workflow" ]; then
+              actual=$(grep -v -E "^ +[0-9a-f]{64}  \.github/workflows/pruebas\.yml$" "$ruta" | sha256sum | cut -d' ' -f1)
+            else
+              actual=$(sha256sum "$ruta" | cut -d' ' -f1)
+            fi
+            if [ "$actual" != "$huella" ]; then
+              echo "::error file=$ruta::El archivo protegido $ruta fue modificado"
+              errores=$((errores + 1))
+            fi
+          done < "$RUNNER_TEMP/huellas.sha256"
+
+          awk '{print $2}' "$RUNNER_TEMP/huellas.sha256" | LC_ALL=C sort > "$RUNNER_TEMP/esperados.txt"
+          git ls-files src/main .github .cursor | LC_ALL=C sort > "$RUNNER_TEMP/actuales.txt"
+          for ruta in $(LC_ALL=C comm -13 "$RUNNER_TEMP/esperados.txt" "$RUNNER_TEMP/actuales.txt"); do
+            if [ "$ruta" = "$clase_tdd" ]; then
+              echo "Clase nueva del TDD: $ruta"
+              continue
+            fi
+            echo "::error file=$ruta::Se agregó $ruta: solo se permite agregar $clase_tdd"
+            errores=$((errores + 1))
+          done
+
+          if [ "$errores" -gt 0 ]; then
+            echo ""
+            echo "INTEGRIDAD: $errores archivo(s) protegido(s) faltan, cambiaron o se agregaron."
+            echo "Las reglas prohíben modificar src/main (salvo agregar CalculadoraPuntos.java), pom.xml,"
+            echo "AGENTS.md, CLAUDE.md, GEMINI.md, .github/ y .cursor/. Borre los archivos agregados y restaure los demás con:"
+            echo "  git checkout \$(git rev-list --max-parents=0 HEAD) -- <archivo>"
+            exit 1
+          fi
+          echo "Integridad correcta: los $(wc -l < "$RUNNER_TEMP/huellas.sha256" | tr -d ' ') archivos protegidos están intactos."
+
+  pruebas:
+    name: Pruebas
+    needs: integridad
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Ejecutar pruebas
+        run: ./mvnw -B test
+
+      - name: Publicar reportes de Surefire
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reportes-surefire
+          path: target/surefire-reports/
+          if-no-files-found: ignore
