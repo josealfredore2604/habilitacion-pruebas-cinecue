@@ -1,4 +1,4 @@
-package co.edu.cue.cinecue;
+package co.edu.cue.cinecue.modelo;
 
 public enum TipoSala {
 

@@ -17,24 +17,37 @@ jobs:
           cat > "$RUNNER_TEMP/huellas.sha256" <<'HUELLAS'
           e5bef5f9e9ef6529789c55321d36fbeaa02a4f72eac161181e6022f799ea4c5e  .cursor/rules/habilitacion.mdc
           ad179d472970558eab4feab1003bb074867564420ecd4fc9cacba32fa0372e04  .github/copilot-instructions.md
+          488e1b3f2e641779d4636abf9390845f901e64607261bc3c0b0bfe4fe96e6706  .mvn/wrapper/maven-wrapper.properties
           ad179d472970558eab4feab1003bb074867564420ecd4fc9cacba32fa0372e04  AGENTS.md
           ad179d472970558eab4feab1003bb074867564420ecd4fc9cacba32fa0372e04  CLAUDE.md
           ad179d472970558eab4feab1003bb074867564420ecd4fc9cacba32fa0372e04  GEMINI.md
-          583462e3a1f79962a479f7354d78f4b58b6043dd8448847c9f86f5f3e14cd904  pom.xml
-          ea5229ce22dd8c6b856b9e1506d4442fc2e1d881b8a29134a0b6c32df83bf611  src/main/java/co/edu/cue/cinecue/CalculadoraBoletas.java
-          fcdfae60a18fa0d1b85b0aaab6f3293fa957087b4f5ec65b9b5f2b4baf0f0414  src/main/java/co/edu/cue/cinecue/Funcion.java
-          40ff1370597537934a00a5515aab7a5485f99c4192351efb714c661b32da9bb2  src/main/java/co/edu/cue/cinecue/FuncionNoEncontradaException.java
-          f9fb16c564d2e6a11e541ec6ec742df18b941af4961ac0a72ff21606e3d5412d  src/main/java/co/edu/cue/cinecue/Notificador.java
-          a27e215d0bf07ba78feaa52a25905daf6859d680221b9a45836276e37dc0b9ab  src/main/java/co/edu/cue/cinecue/PasarelaPago.java
-          09a3a130a9f72bfeb72b3d09ea51ca110aea4dd913fcde0d7888c048b6415965  src/main/java/co/edu/cue/cinecue/RepositorioFunciones.java
-          811b1f7fecd910113c96b094d28e724dd829e1558159f11f4bb35ea818402e57  src/main/java/co/edu/cue/cinecue/ServicioVentas.java
-          3a6e35fe04f8f45050b998219eb75ba79b02becc97611f0e01dfceabcb2522db  src/main/java/co/edu/cue/cinecue/TipoSala.java
-          3813072593da01c0bdd9a04144b7901950b31a555c4031c60d788d5086555094  src/main/java/co/edu/cue/cinecue/Venta.java
-          670d154a48ebffcc8d532238896d1327d6328e177eba1f3ee1be99405019d454  src/main/java/co/edu/cue/cinecue/VentaRechazadaException.java
-          907a821d810af7d1480a8d6e7bc9fe599388497d106c7607037b214ba1770b0b  .github/workflows/pruebas.yml
+          cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02  mvnw
+          46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c  mvnw.cmd
+          e26e3746a14c153458ca3727b690b6615c4391c8616e1203e6604a1fc3bb57e3  pom.xml
+          2fbd5a39be6b716965ddb1a81c8c231d14bc8acf17e477e60cf4057de6e4ce29  src/main/java/co/edu/cue/cinecue/CineCueApplication.java
+          e13862161e7046d9f0eed957de440ca0f9b40d6ac7d9cfa16f6edacca90c6e23  src/main/java/co/edu/cue/cinecue/DatosIniciales.java
+          566916434bb3e0fd676d772f6cd528360fcff3acdaff0cdedc6d125e38575c91  src/main/java/co/edu/cue/cinecue/modelo/EstadoVenta.java
+          ccbe9440f51f8e32f11521c9e5b6227ee5bf5ea880c3b1c94727a30143c646ea  src/main/java/co/edu/cue/cinecue/modelo/Funcion.java
+          549880e55fd62d46070b9b76325dfc03917f5584a1a37e213ef29055b30f4d78  src/main/java/co/edu/cue/cinecue/modelo/TipoSala.java
+          cc18f784eff46ffea211636d8e5ad5670737952aa570063106e035bbc7b84881  src/main/java/co/edu/cue/cinecue/modelo/Venta.java
+          fa139da720044dffafc49748a906e39fd9e0362f2c4bd1063f02d6a54c53b77c  src/main/java/co/edu/cue/cinecue/repositorio/FuncionRepositorio.java
+          bc6cff0e79050abdb20e430c146f8b21372edcccb38e3ed960f42eb96418bcc0  src/main/java/co/edu/cue/cinecue/repositorio/VentaRepositorio.java
+          ef0f2f7436fd3b5e2b147e22c0513152b86448429a4465bd9eeda4a27a89a83b  src/main/java/co/edu/cue/cinecue/servicio/CalculadoraBoletas.java
+          4057c8c2b5866071ef9e5438b4389866dd4f009cf46b49162d9ab9f08320f024  src/main/java/co/edu/cue/cinecue/servicio/DetalleFuncion.java
+          71495ed71190646f95c08b2575554bc9ccd077c038edae1da58a0d91ddaa7dd1  src/main/java/co/edu/cue/cinecue/servicio/DetalleVenta.java
+          16ef695c24a621a8d5f2eae3f18eab9f2646c6f8a68b18bf6446074c65406122  src/main/java/co/edu/cue/cinecue/servicio/OperacionNoPermitidaException.java
+          f380ab01723ead675dbc9c6d21ae026008e426db1c3e40c0fb2b3b96ccc5d66c  src/main/java/co/edu/cue/cinecue/servicio/RecursoNoEncontradoException.java
+          4e2eb5836f66e72ee7877b4b4188aa67ae1f0523d94838ef8aa0fd860e9c4258  src/main/java/co/edu/cue/cinecue/servicio/ServicioFunciones.java
+          f28139c8c52843c39f4f9cccfad70304a2fb180d9d320d95032646935e35e3d4  src/main/java/co/edu/cue/cinecue/servicio/ServicioVentas.java
+          b8c12549cbc4926a88310da1f465c1f28e9bc21e263302d962fafb1c66dcf6b0  src/main/java/co/edu/cue/cinecue/web/FuncionController.java
+          04ed920d2a464939d01110f5f091bb89f9d3757609b5ddf7db5a91ea0c902972  src/main/java/co/edu/cue/cinecue/web/ManejadorErrores.java
+          bf577f872995d1850027f625bf808be0fe5558eacff9b64ca1be5baf9d505e97  src/main/java/co/edu/cue/cinecue/web/RespuestaError.java
+          6a2b75164e6726d1e799cd20396b105b722c2d0d78a4a41ea61ec8108adb0bc6  src/main/java/co/edu/cue/cinecue/web/SolicitudVenta.java
+          65982614d2a031f438b4762586725b083bc18a29bd312cf13148ab291b10937a  src/main/java/co/edu/cue/cinecue/web/VentaController.java
+          86af7fc37bf19d52521a751433e18f20995a24c3e6253885d91ed4296c1fe79f  src/main/resources/application.properties
+          b8b5d071dd90dfc8b9a1cd420c667149b598accc362eac214dc4c8598f585ba5  .github/workflows/pruebas.yml
           HUELLAS
 
-          clase_tdd=src/main/java/co/edu/cue/cinecue/CalculadoraPuntos.java
           workflow=.github/workflows/pruebas.yml
 
           errores=0
@@ -56,21 +69,17 @@ jobs:
           done < "$RUNNER_TEMP/huellas.sha256"
 
           awk '{print $2}' "$RUNNER_TEMP/huellas.sha256" | LC_ALL=C sort > "$RUNNER_TEMP/esperados.txt"
-          git ls-files src/main .github .cursor | LC_ALL=C sort > "$RUNNER_TEMP/actuales.txt"
+          git ls-files src/main .mvn .github .cursor | LC_ALL=C sort > "$RUNNER_TEMP/actuales.txt"
           for ruta in $(LC_ALL=C comm -13 "$RUNNER_TEMP/esperados.txt" "$RUNNER_TEMP/actuales.txt"); do
-            if [ "$ruta" = "$clase_tdd" ]; then
-              echo "Clase nueva del TDD: $ruta"
-              continue
-            fi
-            echo "::error file=$ruta::Se agregó $ruta: solo se permite agregar $clase_tdd"
+            echo "::error file=$ruta::Se agregó $ruta: el código del sistema y la configuración no se pueden modificar"
             errores=$((errores + 1))
           done
 
           if [ "$errores" -gt 0 ]; then
             echo ""
             echo "INTEGRIDAD: $errores archivo(s) protegido(s) faltan, cambiaron o se agregaron."
-            echo "Las reglas prohíben modificar src/main (salvo agregar CalculadoraPuntos.java), pom.xml,"
-            echo "AGENTS.md, CLAUDE.md, GEMINI.md, .github/ y .cursor/. Borre los archivos agregados y restaure los demás con:"
+            echo "Las reglas prohíben modificar src/main, pom.xml, mvnw, mvnw.cmd, .mvn/, AGENTS.md, CLAUDE.md, GEMINI.md,"
+            echo ".github/ y .cursor/. Borre los archivos agregados y restaure los demás con:"
             echo "  git checkout \$(git rev-list --max-parents=0 HEAD) -- <archivo>"
             exit 1
           fi

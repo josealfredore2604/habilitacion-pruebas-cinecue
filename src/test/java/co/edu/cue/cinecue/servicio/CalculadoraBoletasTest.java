@@ -1,10 +1,10 @@
 // Habilitación individual: el uso de IA está prohibido por las reglas del curso.
-package co.edu.cue.cinecue;
+package co.edu.cue.cinecue.servicio;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import co.edu.cue.cinecue.modelo.TipoSala;
 import java.time.DayOfWeek;
-
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 

@@ -1,5 +1,6 @@
-package co.edu.cue.cinecue;
+package co.edu.cue.cinecue.servicio;
 
+import co.edu.cue.cinecue.modelo.TipoSala;
 import java.time.DayOfWeek;
 
 public class CalculadoraBoletas {
